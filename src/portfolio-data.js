@@ -6,7 +6,7 @@ export const experiences = [
       {
         role: "Site Reliability Engineer",
         technology: "Docker, K8s, Alibaba Cloud, Datadog, Grafana, N8n, Prometheus",
-        period: "Nov 2025 - Present",
+        period: "Nov 2025 - Present (1+ yr)",
         description:
           "lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       },
@@ -20,8 +20,11 @@ export const experiences = [
         role: "Backend Engineer",
         technology: "Golang, PostgreSQL, MongoDB, Redis, RabbitMQ, Docker",
         period: "Feb 2024 - Nov 2025 (1 yr 10 mos)",
-        description:
-          "lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        highlights: [
+          "Develop and maintain backend microservices using Go, integrating with Facebook/Meta API.",
+          "Create flowcharts and documentation to support application development and team collaboration.",
+          "Conduct unit testing to ensure software reliability, followed by deployment to staging environments."
+        ]
       },
     ],
   },
@@ -112,10 +115,11 @@ export const nonFormalEducation = [
 
 export const certificates = [
   {
-    issuer: "ISSUING ORGANIZATION",
-    title: "Certificate Title",
-    description: "Add the skill, course, or certification name here.",
-    issued: "Issued 2024",
+    issuer: "Google Cloud",
+    logo: "/assets/google-cloud.svg",
+    title: "Google Cloud Certified - Associate Cloud Engineer (ACE)",
+    featured: true,
+    issued: "",
     credentialUrl: "",
   },
   {
@@ -126,6 +130,13 @@ export const certificates = [
     credentialUrl: "",
   },
   {
+    issuer: "ISSUING ORGANIZATION",
+    title: "Certificate Title",
+    description: "Add the skill, course, or certification name here.",
+    issued: "Issued 2024",
+    credentialUrl: "",
+  },
+    {
     issuer: "ISSUING ORGANIZATION",
     title: "Certificate Title",
     description: "Add the skill, course, or certification name here.",

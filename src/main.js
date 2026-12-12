@@ -140,31 +140,70 @@ function createTimelineItem(item) {
   return article;
 }
 
-function createCertificateCard(certificate, index) {
-  const article = createElement("article", "certificate-card reveal");
-  article.append(
-    createElement("div", "certificate-icon", String(index + 1).padStart(2, "0")),
-    createElement("p", "certificate-issuer", certificate.issuer),
-    createElement("h3", "", certificate.title),
-    createElement("p", "", certificate.description),
-  );
+function createCertificateLogo(certificate, className) {
+  if (!certificate.logo) return null;
 
-  const footer = createElement("div", "certificate-footer");
-  footer.append(createElement("span", "", certificate.issued));
+  const image = createElement("img", className);
+  image.src = certificate.logo;
+  image.alt = `${certificate.issuer} logo`;
+  return image;
+}
 
+function createCredentialAction(certificate, className) {
   if (certificate.credentialUrl) {
-    const link = createElement("a", "certificate-link", "View credential ↗");
+    const link = createElement("a", className, "View credential ↗");
     link.href = certificate.credentialUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    footer.append(link);
-  } else {
-    const button = createElement("button", "", "View credential ↗");
-    button.dataset.notice = "Add your certificate credential link here.";
-    footer.append(button);
+    return link;
   }
 
-  article.append(footer);
+  const button = createElement("button", className, "View credential ↗");
+  button.dataset.notice = "Add your certificate credential link here.";
+  return button;
+}
+
+function createFeaturedCertificate(certificate) {
+  const article = createElement("article", "certificate-featured-card reveal");
+  const logo = createCertificateLogo(certificate, "certificate-featured-logo");
+  if (logo) article.append(logo);
+
+  const content = createElement("div", "certificate-featured-content");
+  content.append(
+    createElement("h3", "", certificate.title),
+    createElement(
+      "p",
+      "certificate-featured-meta",
+      certificate.issued
+        ? `${certificate.issuer} · ${certificate.issued}`
+        : `Issued by ${certificate.issuer}`,
+    ),
+  );
+  article.append(
+    content,
+    createElement("span", "certificate-featured-badge", "Featured credential"),
+    createCredentialAction(certificate, "certificate-featured-action"),
+  );
+  return article;
+}
+
+function createCertificateRow(certificate, index) {
+  const article = createElement("article", "certificate-row reveal");
+  const info = createElement("div", "certificate-row-info");
+  const issuer = createElement("div", "certificate-row-issuer");
+  const logo = createCertificateLogo(certificate, "certificate-row-logo");
+  if (logo) issuer.append(logo);
+  issuer.append(createElement("span", "", certificate.issuer));
+  info.append(issuer, createElement("h3", "", certificate.title));
+
+  article.append(
+    createElement("span", "certificate-row-number", String(index + 1).padStart(2, "0")),
+    info,
+  );
+  if (certificate.issued) {
+    article.append(createElement("span", "certificate-row-issued", certificate.issued));
+  }
+  article.append(createCredentialAction(certificate, "certificate-row-action"));
   return article;
 }
 
@@ -181,16 +220,63 @@ document.querySelectorAll("[data-list]").forEach((list) => {
     throw new Error(`No portfolio data found for "${list.dataset.list}".`);
   }
 
-  items.forEach((item, index) => {
-    if (list.dataset.list === "experiences") {
-      list.append(createExperienceGroup(item));
-    } else if (list.dataset.list === "certificates") {
-      list.append(createCertificateCard(item, index));
-    } else {
-      list.append(createTimelineItem(item));
-    }
+  if (list.dataset.list === "certificates") {
+    const featured = list.querySelector(".certificate-featured");
+    const rows = list.querySelector(".certificate-list");
+    items.forEach((item, index) => {
+      if (item.featured) featured.append(createFeaturedCertificate(item));
+      rows.append(createCertificateRow(item, index));
+    });
+    return;
+  }
+
+  items.forEach((item) => {
+    list.append(
+      list.dataset.list === "experiences"
+        ? createExperienceGroup(item)
+        : createTimelineItem(item),
+    );
   });
 });
+
+const certificateViewport = document.querySelector("#certificate-list-viewport");
+const certificateList = document.querySelector("#certificate-list");
+const certificateToggle = document.querySelector(".certificate-toggle");
+const certificateRows = [...certificateList.children];
+const visibleCertificateCount = 2;
+
+if (certificateRows.length > visibleCertificateCount) {
+  let certificatesExpanded = false;
+  const toggleLabel = certificateToggle.querySelector(".certificate-toggle-label");
+
+  certificateToggle.hidden = false;
+  certificateViewport.classList.add("is-collapsed");
+
+  const updateCertificateListHeight = () => {
+    if (certificatesExpanded) {
+      certificateViewport.style.maxHeight = `${certificateList.scrollHeight}px`;
+      return;
+    }
+
+    const nextRow = certificateRows[visibleCertificateCount];
+    const nextRowTop =
+      nextRow.getBoundingClientRect().top - certificateList.getBoundingClientRect().top;
+    certificateViewport.style.maxHeight = `${Math.ceil(nextRowTop + 36)}px`;
+  };
+
+  certificateToggle.addEventListener("click", () => {
+    certificatesExpanded = !certificatesExpanded;
+    certificateViewport.classList.toggle("is-collapsed", !certificatesExpanded);
+    certificateToggle.setAttribute("aria-expanded", String(certificatesExpanded));
+    toggleLabel.textContent = certificatesExpanded
+      ? "Show fewer certificates"
+      : "Show all certificates";
+    updateCertificateListHeight();
+  });
+
+  window.addEventListener("resize", updateCertificateListHeight);
+  updateCertificateListHeight();
+}
 
 const navLinks = [...document.querySelectorAll(".nav-link[href^='#']")];
 const sections = navLinks
@@ -260,7 +346,7 @@ updateHeaderOnScroll();
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const typingText = document.querySelector(".typing-text");
-const names = ["YULYANO THOMAS DJAYA.", "LINO THOMAS."];
+const names = ["YULYANO THOMAS D.", "LINO THOMAS"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (typingText && !reducedMotion) {
