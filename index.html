@@ -22,23 +22,16 @@
           <button class="nav-link nav-button" data-notice="Blog posts are coming soon.">
             Blog
           </button>
-          <button
-            class="nav-link nav-button"
-            data-notice="Add your preferred contact details here."
-          >
-            Contact me
-          </button>
-          <button
-            class="theme-toggle"
-            id="theme-toggle"
-            type="button"
-            aria-label="Switch to light mode"
-            aria-pressed="false"
-          >
-            <span class="theme-toggle-icon" aria-hidden="true">☼</span>
-            <span class="theme-toggle-label">Light mode</span>
-          </button>
         </div>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+        </button>
       </nav>
     </header>
 
@@ -160,6 +153,77 @@
       <p>Sentul - Indonesia.</p>
       <p>© <span id="year"></span> Yulyano Thomas Djaya</p>
     </footer>
+
+    <div class="contact-speed-dial" id="contact-speed-dial">
+      <div
+        class="contact-speed-dial-actions"
+        id="contact-speed-dial-actions"
+        aria-hidden="true"
+        inert
+      >
+        <a
+          class="contact-speed-dial-action"
+          href="https://www.linkedin.com/in/yulyano-thomas-djaya"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.2 8.6H2.1V22h3.1V8.6ZM3.7 2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM9.3 8.6h3v1.8h.1c.4-.8 1.5-2 3.6-2 3.8 0 4.5 2.5 4.5 5.7V22h-3.1v-7c0-1.7 0-3.8-2.3-3.8-2.3 0-2.7 1.8-2.7 3.7V22H9.3V8.6Z" />
+          </svg>
+        </a>
+        <a
+          class="contact-speed-dial-action email-action"
+          href="mailto:linolowlevel@gmail.com"
+          aria-label="Email"
+          title="Email"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 6.5h17v11h-17v-11Z" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
+          <span class="email-copy-toast" role="status" aria-live="polite" aria-atomic="true"></span>
+        </a>
+        <a
+          class="contact-speed-dial-action"
+          href="https://github.com/linothomas14"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.68c-2.78.61-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.96c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.62c0 .26.18.57.69.47A10 10 0 0 0 12 2Z" />
+          </svg>
+        </a>
+        <a
+          class="contact-speed-dial-action"
+          href="https://medium.com/@linolowlevel"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Medium"
+          title="Medium"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h4.2L12 12.2 16.8 5H21v14h-4v-7.1L12 19l-5-7.1V19H3V5Z" />
+          </svg>
+        </a>
+      </div>
+      <button
+        class="contact-speed-dial-trigger"
+        type="button"
+        aria-label="Open contact links"
+        aria-controls="contact-speed-dial-actions"
+        aria-expanded="false"
+      >
+        <span class="contact-trigger-content">
+          <img src="/assets/message.svg" alt="" aria-hidden="true" />
+          <span>Contact Me</span>
+        </span>
+        <span class="contact-trigger-close" aria-hidden="true"></span>
+      </button>
+    </div>
 
     <div class="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.js"></script>

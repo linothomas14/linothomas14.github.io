@@ -27,6 +27,11 @@
   --line: rgba(239, 68, 68, 0.36);
   --border: rgba(226, 232, 240, 0.1);
   --header-background: rgba(11, 15, 26, 0.88);
+  --speed-dial-background: rgba(18, 20, 28, 0.85);
+  --speed-dial-icon: #f3f4f6;
+  --speed-dial-border: rgba(255, 255, 255, 0.12);
+  --speed-dial-trigger-border: rgba(239, 68, 68, 0.45);
+  --speed-dial-hover-border: rgba(239, 68, 68, 0.8);
   --curve-line: color-mix(in srgb, var(--rose) 54%, transparent);
   --edge-line: rgba(239, 68, 68, 0.5);
   --shadow: rgba(0, 0, 0, 0.38);
@@ -59,6 +64,11 @@
   --line: rgba(213, 31, 53, 0.3);
   --border: rgba(56, 35, 40, 0.1);
   --header-background: rgba(249, 247, 248, 0.86);
+  --speed-dial-background: rgba(255, 255, 255, 0.9);
+  --speed-dial-icon: #1f2937;
+  --speed-dial-border: rgba(198, 40, 62, 0.18);
+  --speed-dial-trigger-border: rgba(198, 40, 62, 0.45);
+  --speed-dial-hover-border: rgba(198, 40, 62, 0.8);
   --curve-line: color-mix(in srgb, var(--rose) 39%, transparent);
   --edge-line: rgba(213, 31, 53, 0.34);
   --shadow: rgba(83, 24, 34, 0.14);
@@ -161,6 +171,7 @@ a:focus-visible {
 }
 
 .nav-links {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -191,12 +202,13 @@ a:focus-visible {
 
 .theme-toggle {
   display: inline-flex;
-  min-height: 34px;
+  width: 36px;
+  height: 36px;
   align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
+  justify-content: center;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--surface);
   color: var(--text);
   font-size: var(--font-caption);
@@ -214,7 +226,7 @@ a:focus-visible {
 
 .theme-toggle-icon {
   color: var(--accent);
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1;
 }
 
@@ -925,9 +937,9 @@ a:focus-visible {
 
 .toast {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
-  z-index: 30;
+  right: 28px;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  z-index: 1000;
   padding: 13px 18px;
   transform: translateY(12px);
   border: 1px solid var(--line);
@@ -939,6 +951,256 @@ a:focus-visible {
   opacity: 0;
   pointer-events: none;
   transition: 200ms ease;
+}
+
+.contact-speed-dial {
+  position: fixed;
+  right: 28px;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  z-index: 999;
+}
+
+.contact-speed-dial-actions {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.contact-speed-dial-action,
+.contact-speed-dial-trigger {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--speed-dial-border);
+  border-radius: 8px;
+  background: var(--speed-dial-background);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.14);
+  color: var(--speed-dial-icon);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    width 200ms ease,
+    border-radius 200ms ease;
+}
+
+.contact-speed-dial-action {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.95);
+  text-decoration: none;
+}
+
+.contact-speed-dial.is-expanded .contact-speed-dial-action {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.contact-speed-dial-action:nth-child(1) {
+  transition-delay: 0ms;
+}
+
+.contact-speed-dial-action:nth-child(2) {
+  transition-delay: 45ms;
+}
+
+.contact-speed-dial-action:nth-child(3) {
+  transition-delay: 90ms;
+}
+
+.contact-speed-dial-action:nth-child(4) {
+  transition-delay: 135ms;
+}
+
+.contact-speed-dial-action:hover,
+.contact-speed-dial-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--speed-dial-hover-border);
+  box-shadow:
+    0 7px 20px rgba(0, 0, 0, 0.18),
+    0 0 14px rgba(239, 68, 68, 0.16);
+}
+
+.contact-speed-dial-action svg {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+
+.email-action {
+  position: relative;
+}
+
+.email-action svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.email-copy-toast {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  padding: 6px 10px;
+  transform: translate(4px, -50%);
+  border: 1px solid var(--speed-dial-border);
+  border-radius: 6px;
+  background: var(--speed-dial-background);
+  color: var(--speed-dial-icon);
+  font-size: var(--font-caption);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.email-action.copy-feedback .email-copy-toast {
+  transform: translate(0, -50%);
+  opacity: 1;
+}
+
+.contact-speed-dial-trigger {
+  position: relative;
+  width: 128px;
+  padding: 0;
+  border-radius: 999px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--font-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@keyframes contact-radar-pulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.4, 1.9);
+  }
+}
+
+@media (min-width: 851px) {
+  .contact-speed-dial-trigger::before,
+  .contact-speed-dial-trigger::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    border: 1px solid rgba(239, 68, 68, 0.65);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+    animation: contact-radar-pulse 2.4s ease-out infinite;
+  }
+
+  .contact-speed-dial-trigger::after {
+    animation-delay: 1.2s;
+  }
+
+  .contact-trigger-content,
+  .contact-trigger-close {
+    z-index: 1;
+  }
+
+  .contact-speed-dial.is-expanded .contact-speed-dial-trigger::before,
+  .contact-speed-dial.is-expanded .contact-speed-dial-trigger::after {
+    animation: none;
+  }
+}
+
+.contact-speed-dial.is-expanded .contact-speed-dial-trigger {
+  width: 48px;
+  border-radius: 12px;
+}
+
+.contact-trigger-content,
+.contact-trigger-close {
+  position: absolute;
+  inset: 0;
+  transition:
+    opacity 160ms ease,
+    transform 200ms ease;
+}
+
+.contact-trigger-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.contact-trigger-content img {
+  display: block;
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(1);
+}
+
+.contact-trigger-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.8);
+}
+
+.contact-trigger-close::before,
+.contact-trigger-close::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.contact-trigger-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.contact-trigger-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.contact-speed-dial.is-expanded .contact-trigger-content {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.contact-speed-dial.is-expanded .contact-trigger-close {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.contact-speed-dial-trigger:focus-visible,
+.contact-speed-dial-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .toast.show {
@@ -974,6 +1236,10 @@ a:focus-visible {
     flex-wrap: wrap;
     justify-content: center;
     gap: 11px 18px;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
   }
 
   .nav-link {
@@ -1023,6 +1289,15 @@ a:focus-visible {
 }
 
 @media (max-width: 520px) {
+  .contact-speed-dial-trigger {
+    width: 48px;
+    border-radius: 12px;
+  }
+
+  .contact-trigger-content > span {
+    display: none;
+  }
+
   .container {
     width: min(calc(100% - 32px), var(--container));
   }
@@ -1148,6 +1423,11 @@ a:focus-visible {
   }
 
   .experience-group:first-child .experience-position:first-child::after {
+    animation: none;
+  }
+
+  .contact-speed-dial-trigger::before,
+  .contact-speed-dial-trigger::after {
     animation: none;
   }
 }

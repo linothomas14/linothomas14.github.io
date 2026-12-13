@@ -7,7 +7,6 @@ import {
 
 const themeToggle = document.querySelector("#theme-toggle");
 const themeIcon = themeToggle.querySelector(".theme-toggle-icon");
-const themeLabel = themeToggle.querySelector(".theme-toggle-label");
 const savedTheme = window.localStorage.getItem("portfolio-theme");
 
 function setTheme(theme) {
@@ -16,7 +15,6 @@ function setTheme(theme) {
   themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
   themeToggle.setAttribute("aria-pressed", String(theme === "light"));
   themeIcon.textContent = theme === "dark" ? "☼" : "☾";
-  themeLabel.textContent = `${nextTheme[0].toUpperCase()}${nextTheme.slice(1)} mode`;
 }
 
 setTheme(savedTheme === "light" ? "light" : "dark");
@@ -300,6 +298,66 @@ document.querySelectorAll("[data-scroll]").forEach((button) => {
   button.addEventListener("click", () => {
     document.getElementById(button.dataset.scroll)?.scrollIntoView({ behavior: "smooth" });
   });
+});
+
+const contactSpeedDial = document.querySelector("#contact-speed-dial");
+const contactSpeedDialTrigger = document.querySelector(".contact-speed-dial-trigger");
+const contactSpeedDialActions = document.querySelector("#contact-speed-dial-actions");
+const emailAction = document.querySelector(".email-action");
+const emailCopyToast = document.querySelector(".email-copy-toast");
+const contactEmail = "linolowlevel@gmail.com";
+let emailCopyTimer;
+
+function setContactSpeedDialOpen(open) {
+  contactSpeedDial.classList.toggle("is-expanded", open);
+  contactSpeedDialTrigger.setAttribute("aria-expanded", String(open));
+  contactSpeedDialTrigger.setAttribute(
+    "aria-label",
+    open ? "Close contact links" : "Open contact links",
+  );
+  contactSpeedDialActions.setAttribute("aria-hidden", String(!open));
+  contactSpeedDialActions.inert = !open;
+
+  if (!open && contactSpeedDialActions.contains(document.activeElement)) {
+    contactSpeedDialTrigger.focus();
+  }
+}
+
+contactSpeedDialTrigger.addEventListener("click", () => {
+  setContactSpeedDialOpen(
+    contactSpeedDialTrigger.getAttribute("aria-expanded") !== "true",
+  );
+});
+
+document.addEventListener("pointerdown", (event) => {
+  if (!contactSpeedDial.contains(event.target)) setContactSpeedDialOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    contactSpeedDialTrigger.getAttribute("aria-expanded") === "true"
+  ) {
+    setContactSpeedDialOpen(false);
+    contactSpeedDialTrigger.focus();
+  }
+});
+
+emailAction.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(contactEmail);
+    emailCopyToast.textContent = "Copied!";
+  } catch (error) {
+    console.error("Could not copy the contact email to the clipboard.", error);
+    emailCopyToast.textContent = "Copy failed";
+  }
+
+  emailAction.classList.add("copy-feedback");
+  window.clearTimeout(emailCopyTimer);
+  emailCopyTimer = window.setTimeout(
+    () => emailAction.classList.remove("copy-feedback"),
+    2000,
+  );
 });
 
 const siteHeader = document.querySelector(".site-header");
