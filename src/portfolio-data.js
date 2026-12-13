@@ -119,10 +119,18 @@ export const nonFormalEducation = [
   {
     institution: 'Bangkit Academy 2023',
     logo: '/assets/logo-bangkit.png',
-    program: 'Cloud Computing Path',
+    program: 'Cloud Computing Student',
     period: '2023',
     description:
       'Developed cloud engineering knowledge and applied it to scalable, production-minded technology projects.',
+  },
+  {
+    institution: 'ADINUSA (Akademi Digital Nusantara)',
+    logo: '/assets/logo-adinusa.jpg',
+    program: 'Cloud Engineer Student',
+    period: '2022',
+    description:
+      'Completed Cloud Engineer training at Adinusa, combining theoretical learning with hands-on practice in Linux system administration, Docker, Ansible, Kubernetes, and OpenStack.',
   },
 ];
 
@@ -132,28 +140,48 @@ export const certificates = [
     logo: '/assets/google-cloud.svg',
     title: 'Google Cloud Certified - Associate Cloud Engineer (ACE)',
     featured: true,
-    issued: '',
-    credentialUrl: '',
+    issued: 'Issued 2022',
+    credentialUrl:
+      'https://drive.google.com/file/d/1FZnk5HlkYj0a_dirSVMAQuTaShBtVI-A/view?usp=sharing',
   },
   {
-    issuer: 'ISSUING ORGANIZATION',
-    title: 'Certificate Title',
-    description: 'Add the skill, course, or certification name here.',
-    issued: 'Issued 2024',
-    credentialUrl: '',
+    issuer: 'Google x Bangkit Academy',
+    logo: '/assets/logo-bangkit.png',
+    title: 'Bangkit 2022 - Cloud Computing Path',
+    issued: 'Issued 2022',
+    credentialUrl:
+      'https://drive.google.com/file/d/1kbJDq178lgEQumAQp-SXaA6d5UqonB0Z/view?usp=sharing',
   },
   {
-    issuer: 'ISSUING ORGANIZATION',
-    title: 'Certificate Title',
-    description: 'Add the skill, course, or certification name here.',
-    issued: 'Issued 2024',
-    credentialUrl: '',
+    issuer: 'Hacktiv8 Indonesia',
+    logo: '/assets/logo-hacktiv8.jpg',
+    title: 'Scalable Webservice with Golang',
+    issued: 'Issued 2022',
+    credentialUrl:
+      'https://drive.google.com/file/d/1HlReIh4BP6jUAHttv9KtKmC3SsZXYmfx/view?usp=sharing',
   },
   {
-    issuer: 'ISSUING ORGANIZATION',
-    title: 'Certificate Title',
-    description: 'Add the skill, course, or certification name here.',
-    issued: 'Issued 2024',
-    credentialUrl: '',
+    issuer: 'GoTo Impact Foundation',
+    logo: '/assets/logo-gigih.webp',
+    title: 'Generasi Gigih 3.0 - Fullstack Engineer Path',
+    issued: 'Issued 2023',
+    credentialUrl:
+      'https://drive.google.com/file/d/11izJkQAFITO-ou1V8yqx0Iq25az0Wga3/view?usp=sharing',
+  },
+  {
+    issuer: 'FGA - Kominfo',
+    logo: '/assets/logo-kominfo.jpg',
+    title: 'Cloud Automation with Ansible',
+    issued: 'Issued 2023',
+    credentialUrl:
+      'https://drive.google.com/file/d/1GDvf2eOZLl0FUV-AAqwvRP3xc_tXj-R5/view?usp=sharing',
+  },
+  {
+    issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+    logo: '/assets/logo-bnsp.png',
+    title: 'Junior Web Programmer',
+    issued: 'Issued 2023',
+    credentialUrl:
+      'https://drive.google.com/file/d/14WekYXIA_rmAc9vbcfYHWamqfRHoTRA2/view?usp=sharing',
   },
 ];
