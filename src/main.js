@@ -407,7 +407,7 @@ const typingText = document.querySelector(".typing-text");
 const names = ["YULYANO THOMAS D.", "LINO THOMAS"];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (typingText && !reducedMotion) {
+if (typingText && !reducedMotion && !window.matchMedia("(max-width: 520px)").matches) {
   let nameIndex = 0;
   let characterIndex = names[0].length;
   let deleting = true;

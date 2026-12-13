@@ -283,7 +283,13 @@ a:focus-visible {
   color: var(--text);
 }
 
-.typing-text::after {
+.mobile-name {
+  display: none;
+  color: var(--text);
+}
+
+.typing-text::after,
+.mobile-name::after {
   display: inline-block;
   width: 2px;
   height: 0.9em;
@@ -1289,6 +1295,14 @@ a:focus-visible {
 }
 
 @media (max-width: 520px) {
+  .typing-text {
+    display: none;
+  }
+
+  .mobile-name {
+    display: inline;
+  }
+
   .contact-speed-dial-trigger {
     width: 48px;
     border-radius: 12px;
@@ -1303,6 +1317,7 @@ a:focus-visible {
   }
 
   .nav {
+    position: relative;
     justify-content: flex-start;
     gap: 6px;
   }
@@ -1315,6 +1330,14 @@ a:focus-visible {
     flex-basis: 100%;
     justify-content: flex-start;
     gap: 8px 14px;
+    padding-right: 48px;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 9px;
+    right: 0;
+    margin-left: 0;
   }
 
   .section-anchor {
@@ -1418,7 +1441,8 @@ a:focus-visible {
     opacity: 1;
   }
 
-  .typing-text::after {
+  .typing-text::after,
+  .mobile-name::after {
     animation: none;
   }
 
