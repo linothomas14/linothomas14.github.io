@@ -1,154 +1,231 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <link rel="icon" type="image/x-icon" href="/assets/favicon-32x32.png">
-    <title>Lino Thomas</title>
-    <link rel="stylesheet" href="/assets/style.css" />
-    <link rel="stylesheet" href="/assets/responsive.css">
-    <link rel="stylesheet" href="/assets/color-list.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="/script.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;1,400&family=Roboto+Mono:wght@200;300;400&display=swap"
-        rel="stylesheet">
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-lino.svg" />
+    <meta
+      name="description"
+      content="Portfolio of Yulyano Thomas Djaya, Back-end and Cloud Engineer."
+    />
+    <title>Yulyano Thomas Djaya — Portfolio</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary navigation">
+        <div class="nav-links">
+          <a class="nav-link active" href="#home">Home</a>
+          <a class="nav-link" href="#experiences">Experiences</a>
+          <a class="nav-link" href="#education">Education</a>
+          <a class="nav-link" href="#certificates">Certificates</a>
+          <button class="nav-link nav-button" data-notice="Blog posts are coming soon.">
+            Blog
+          </button>
+        </div>
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+        </button>
+      </nav>
+    </header>
 
-<body>
     <main>
-        <header>
-            <h1>Lino Thomas.</h1>
-            <div class="container">
-                <nav>
-                    <ul>
-                        <li><a href="#intro">About me</a</li> <li><a href="#tool-section">Tool</a></li>
-                        <li><a href="#my-project">Project</a></li>
-                        <li><a href="#collaborate">Contact me</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </header>
-        <section id="intro">
-            <div class="container intro-container">
-                <a href="https://www.linkedin.com/in/yulyano-thomas-djaya-8326b6142/" target="blank">
-                    <figure>
-                        <img src="/assets/photo_profile.png" alt="photo_profile" />
-                    </figure>
-                    >
-                </a>
-                <article>
-                    <h1>
-                        <a href="" class="typewrite" data-period="2000"
-                            data-type='[ "Hi, Im Lino Thomas.","I Love to Develop.", "I am Creative.", "I Love Design." ]'>
-                            <span class="wrap"></span>
-                        </a>
-                    </h1>
-                    <!-- <h1>Known as, Lino Thomas</h1> -->
-                    <p>My name is Yulyano Thomas Djaya. I'm 20th years old. I was born in Jakarta on 14th
-                        July 2001. I'm
-                        a student of Informatics engineer in Gunadarma University. I have an interest
-                        in Website especially Backend development.</p>
-                </article>
-            </div>
-        </section>
+      <section class="hero container section-anchor" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">BACK-END &amp; CLOUD ENGINEER</p>
+          <h1 class="typing-heading">
+            <span class="typing-text" aria-hidden="true">YULYANO THOMAS DJAYA</span>
+            <span class="visually-hidden">Yulyano Thomas Djaya, also known as Lino Thomas</span>
+          </h1>
+          <p>
+            Working as a Site Reliability Engineer (SRE) at
+  <a href="https://www.doku.com/"><img class="inline-company-logo" src="/assets/logo-doku.svg" alt="DOKU" /></a> ,
+  with a background in Golang Backend Engineering and Cloud Infrastructure.
+  Focused on building reliable, scalable, and highly observable systems
+  through automation, infrastructure optimization, and software engineering.
+          </p>
+          <section class="key-focus" aria-labelledby="key-focus-heading">
+            <h2 class="key-focus-heading" id="key-focus-heading">Key Focus</h2>
+            <ul class="key-focus-grid">
+              <li class="key-focus-item">
+                <span class="focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M4 5h16v14H4zM8 10l3 2-3 2m6 0h3" />
+                  </svg>
+                </span>
+                <span>
+                  <strong>Backend Engineering</strong>
+                  <small>Golang, APIs, distributed systems</small>
+                </span>
+              </li>
+              <li class="key-focus-item">
+                <span class="focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M7.5 18h9a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1A3.5 3.5 0 0 0 7.5 18Z" />
+                  </svg>
+                </span>
+                <span>
+                  <strong>Cloud &amp; DevOps</strong>
+                  <small>Kubernetes, Docker, automation</small>
+                </span>
+              </li>
+              <li class="key-focus-item">
+                <span class="focus-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M3 12h4l3-7 4 14 3-7h4" />
+                  </svg>
+                </span>
+                <span>
+                  <strong>System Observability</strong>
+                  <small>Monitoring, resilience, performance</small>
+                </span>
+              </li>
+            </ul>
+          </section>
+          <div class="hero-actions">
+            <button class="text-link" data-scroll="experiences">
+              Explore my experience <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </div>
+      </section>
 
-        <section id="tool-section">
-            <div class="container">
-                <h1>Tool Tech</h1>
-                <p>These are tools I've been using lately</p>
-                <ul class="list-tool">
+      <section class="section experience-section container section-anchor" id="experiences">
+        <div class="section-heading">
+          <span class="section-marker" aria-hidden="true">✦</span>
+          <h2>Experiences</h2>
+        </div>
+        <div class="timeline" data-list="experiences"></div>
+      </section>
 
-                    <li><img src="/assets/golang.svg" alt=""></li>
-                    <li><img src="/assets/mysql.svg" alt=""></li>
-                    <li><img src="/assets/postgresql.svg" alt=""></li>
-                    <li><img src="/assets/postman.svg" alt=""></li>
-                    <li><img src="/assets/google-cloud.svg" alt=""></li>
-                    <li><img src="/assets/react.svg" alt=""></li>
-                    <li><img src="/assets/vue.svg" alt=""></li>
+      <section class="section container section-anchor" id="education">
+        <div class="section-heading">
+          <span class="section-marker" aria-hidden="true">✦</span>
+          <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+          <div>
+            <h3 class="column-title">Formal Education</h3>
+            <div class="timeline compact" data-list="formalEducation"></div>
+          </div>
 
-                </ul>
-            </div>
-        </section>
-        <section id="my-project">
-            <div class="container">
-                <h1>My Recent Project</h1>
-                <ul>
-                    <a href="https://linothomas14.github.io/web-kampus-indonesia/" target="_blank">
-                        <li class="border-green "><span class="green"></span>Web Kampus Indonesia (Beta)</li>
-                    </a>
-                    <a href="https://linothomas14.github.io/Web-CoffaCoffe/" target="_blank">
-                        <li class="border-pink "><span class="pink"></span>Web CoffeeShop</li>
-                    </a>
-                    <a href="http://github.com/linothomas14/toko-belanja-api" target="_blank">
-                        <li class="border-blue "><span class="blue"></span>toko-belanja-api</li>
-                    </a>
-                    <a href="http://github.com/linothomas14/my-gram" target="_blank">
-                        <li class="border-yellow "><span class="yellow"></span>my-gram-api</li>
-                    </a>
-                    <a href="http://github.com/wdwiramadhan/kanban-board-api" target="_blank">
-                        <li class="border-green "><span class="green"></span>kanban-board-api</li>
-                    </a>
-                    <a href="http://github.com/linothomas14" target="_blank">
-                        <li class="border-black "><span class="black"></span>See more on my GitHub</li>
-                    </a>
-                </ul>
-            </div>
-        </section>
-        <section class="container" id="collaborate">
-            <div id="social-media">
-                <h1>If you require any further information,<br>feel free to contact me. 👋</h1>
-                <div class="flex">
+          <div>
+            <h3 class="column-title">Non-Formal Education</h3>
+            <div class="timeline compact" data-list="nonFormalEducation"></div>
+          </div>
+        </div>
+      </section>
 
-                    <ul>
-                        <a href="http://instagram.com/linothomas_" target="_blank"> <img src="/assets/instagram.svg"
-                                class="icon-social-media" alt=""></a>
-                        <li>@linothomas_</li>
-                    </ul>
-                    <ul>
-                        <a href="https://www.linkedin.com/in/yulyano-thomas-djaya-8326b6142/" target="_blank"> <img
-                                src="/assets/linkedin.svg" class="icon-social-media" alt=""></a>
-                        <li>Yulyano Thomas Djaya</li>
-                    </ul>
-                    <ul>
-                        <a href="mailto: linolowlevel@gmail.com" target="_blank"><img src="/assets/gmail.svg"
-                                class="icon-social-media" alt=""></a>
-
-
-                        <li>linolowlevel@gmail.com</li>
-                    </ul>
-                </div>
-
-            </div>
-            <aside>
-                <h1>My Bio</h1>
-
-                <div class="flex">
-                    <img src="/assets/foto-formal.jpg">
-                    <ul>
-                        <li>👦</li>
-                        <li>Yulyano Thomas Djaya</li>
-                    </ul>
-                    <ul>
-                        <li>🏠</li>
-                        <li>Bogor, Indonesia</li>
-                    </ul>
-                    <ul>
-                        <li>🏫</li>
-                        <li>Gunadarma University</li>
-                    </ul>
-                </div>
-            </aside>
-        </section>
-
-        <footer>
-            <p>Copyright - Lino Thomas 2022</p>
-        </footer>
+      <section class="section certificates container section-anchor" id="certificates">
+        <div class="section-heading">
+          <span class="section-marker" aria-hidden="true">✦</span>
+          <h2>Certificates</h2>
+        </div>
+        <p class="section-intro">
+          A selection of professional certifications and learning milestones.
+        </p>
+        <div class="certificate-showcase" data-list="certificates">
+          <div class="certificate-featured"></div>
+          <div class="certificate-list-viewport" id="certificate-list-viewport">
+            <div class="certificate-list" id="certificate-list"></div>
+          </div>
+          <button
+            class="certificate-toggle"
+            type="button"
+            aria-controls="certificate-list-viewport"
+            aria-expanded="false"
+            hidden
+          >
+            <span class="certificate-toggle-label">Show all certificates</span>
+            <span class="certificate-toggle-icon" aria-hidden="true">⌄</span>
+          </button>
+        </div>
+      </section>
     </main>
-</body>
 
+    <footer class="footer container">
+      <p>Sentul - Indonesia.</p>
+      <p>© <span id="year"></span> Yulyano Thomas Djaya</p>
+    </footer>
+
+    <div class="contact-speed-dial" id="contact-speed-dial">
+      <div
+        class="contact-speed-dial-actions"
+        id="contact-speed-dial-actions"
+        aria-hidden="true"
+        inert
+      >
+        <a
+          class="contact-speed-dial-action"
+          href="https://www.linkedin.com/in/yulyano-thomas-djaya"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5.2 8.6H2.1V22h3.1V8.6ZM3.7 2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM9.3 8.6h3v1.8h.1c.4-.8 1.5-2 3.6-2 3.8 0 4.5 2.5 4.5 5.7V22h-3.1v-7c0-1.7 0-3.8-2.3-3.8-2.3 0-2.7 1.8-2.7 3.7V22H9.3V8.6Z" />
+          </svg>
+        </a>
+        <a
+          class="contact-speed-dial-action email-action"
+          href="mailto:linolowlevel@gmail.com"
+          aria-label="Email"
+          title="Email"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3.5 6.5h17v11h-17v-11Z" />
+            <path d="m4 7 8 6 8-6" />
+          </svg>
+          <span class="email-copy-toast" role="status" aria-live="polite" aria-atomic="true"></span>
+        </a>
+        <a
+          class="contact-speed-dial-action"
+          href="https://github.com/linothomas14"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.68c-2.78.61-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.82.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.96c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.62c0 .26.18.57.69.47A10 10 0 0 0 12 2Z" />
+          </svg>
+        </a>
+        <a
+          class="contact-speed-dial-action"
+          href="https://medium.com/@linolowlevel"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Medium"
+          title="Medium"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 5h4.2L12 12.2 16.8 5H21v14h-4v-7.1L12 19l-5-7.1V19H3V5Z" />
+          </svg>
+        </a>
+      </div>
+      <button
+        class="contact-speed-dial-trigger"
+        type="button"
+        aria-label="Open contact links"
+        aria-controls="contact-speed-dial-actions"
+        aria-expanded="false"
+      >
+        <span class="contact-trigger-content">
+          <img src="/assets/message.svg" alt="" aria-hidden="true" />
+          <span>Contact Me</span>
+        </span>
+        <span class="contact-trigger-close" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
 </html>
